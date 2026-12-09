@@ -10,37 +10,34 @@ import {
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { CreateBlogDto } from './dtos/blog.dto.js';
+import { BlogService } from './blog.service.js';
 
 @ApiTags('Blog')
 @Controller('blog')
 export class BlogController {
+  constructor(private readonly blogService: BlogService) {}
   @Get()
   findAll(@Query() queryParams: any) {
-    return 'find all';
+    return this.blogService.findAll();
   }
 
   @Post()
   create(@Body() body: CreateBlogDto) {
-    return body;
-  }
-
-  @Get('category')
-  findAllCategory() {
-    return 'find all category';
+    return this.blogService.create(body);
   }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return id;
+    return this.blogService.findOne(id);
   }
 
   @Put(':id')
   update(@Param('id') id: string, @Body() body: CreateBlogDto) {
-    return 'update';
+    return this.blogService.update(id, body);
   }
 
   @Delete(':id')
   delete(@Param('id') id: string) {
-    return 'delete';
+    return this.blogService.delete(id);
   }
 }
