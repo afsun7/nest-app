@@ -1,43 +1,47 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateBlogDto } from './dtos/blog.dto.js';
+import { InjectModel } from '@nestjs/mongoose';
+import { Blog } from './schemas/blog.schema.js';
+import { Model } from 'mongoose';
 
 @Injectable()
 export class BlogService {
+  constructor(
+    @InjectModel(Blog.name) private readonly blogModel: Model<Blog>,
+  ) {}
   private blogs = [
     { _id: 1, title: 'title1', content: 'content1', author: 'author1' },
     { _id: 2, title: 'title2', content: 'content2', author: 'author2' },
     { _id: 3, title: 'title3', content: 'content3', author: 'author3' },
   ];
 
-  findAll() {
-    return this.blogs;
+  async findAll() {
+    return await this.blogModel.find().exec();
   }
-  findOne(id: string) {
-    const blog = this.blogs.find((item) => item._id.toString() == id);
+  async findOne(id: string) {
+    const blog = await this.blogModel.findOne({ _id: id }).exec();
     if (blog) return blog;
     else throw new NotFoundException();
   }
 
-  create(body: CreateBlogDto) {
-    const newBlog = {
-      _id: this.blogs.length + 1,
-      ...body,
-    };
-    this.blogs.push(newBlog);
-    return newBlog;
+  async create(body: CreateBlogDto) {
+    return this.blogModel.create(body);
   }
 
-  update(id: string, body: CreateBlogDto) {
-    const blog = this.findOne(id);
-    Object.assign(blog, body);
+  async update(id: string, body: CreateBlogDto) {
+    // const blog = await this.findOne(id);
+    // Object.assign(blog, body);
+    // return blog.save();
+    const blog = await this.blogModel.findByIdAndUpdate(id, body, {
+      new: true,
+    });
+    if (!blog) throw new NotFoundException();
     return blog;
   }
 
-  delete(id: string) {
-    this.findOne(id);
-
-    this.blogs = this.blogs.filter((item) => item._id.toString() !== id);
-
+  async delete(id: string) {
+    const blog = await this.findOne(id);
+    await blog.deleteOne();
     return { message: 'Blog deleted successfully' };
   }
 }
