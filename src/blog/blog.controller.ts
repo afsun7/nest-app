@@ -11,14 +11,15 @@ import {
 import { ApiTags } from '@nestjs/swagger';
 import { CreateBlogDto } from './dtos/blog.dto.js';
 import { BlogService } from './blog.service.js';
+import { BlogQueryDto } from './dtos/bloq-query.dto.js';
 
 @ApiTags('Blog')
 @Controller('blog')
 export class BlogController {
   constructor(private readonly blogService: BlogService) {}
   @Get()
-  findAll(@Query() queryParams: any) {
-    return this.blogService.findAll();
+  findAll(@Query() queryParams: BlogQueryDto) {
+    return this.blogService.findAll(queryParams);
   }
 
   @Post()

@@ -3,20 +3,24 @@ import { CreateBlogDto } from './dtos/blog.dto.js';
 import { InjectModel } from '@nestjs/mongoose';
 import { Blog } from './schemas/blog.schema.js';
 import { Model } from 'mongoose';
+import { BlogQueryDto } from './dtos/bloq-query.dto.js';
 
 @Injectable()
 export class BlogService {
   constructor(
     @InjectModel(Blog.name) private readonly blogModel: Model<Blog>,
   ) {}
-  private blogs = [
-    { _id: 1, title: 'title1', content: 'content1', author: 'author1' },
-    { _id: 2, title: 'title2', content: 'content2', author: 'author2' },
-    { _id: 3, title: 'title3', content: 'content3', author: 'author3' },
-  ];
 
-  async findAll() {
-    return await this.blogModel.find().exec();
+  async findAll(queryParams: BlogQueryDto) {
+    const { limit = 5, page = 1, title } = queryParams;
+    const blogs = await this.blogModel
+      .find()
+      .skip(page! - 1)
+      .limit(limit!)
+      .exec();
+
+    const count = await this.blogModel.countDocuments();
+    return { count, blogs };
   }
   async findOne(id: string) {
     const blog = await this.blogModel.findOne({ _id: id }).exec();
