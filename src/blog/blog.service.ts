@@ -13,8 +13,11 @@ export class BlogService {
 
   async findAll(queryParams: BlogQueryDto) {
     const { limit = 5, page = 1, title } = queryParams;
+    //$regex: جستجوی بخشی از متن را انجام می‌دهد.
+    //$options: 'i': جستجو را به حروف بزرگ و کوچک حساس نمی‌کند (Case Insensitive).
+    const filter = title ? { title: { $regex: title, $options: 'i' } } : {};
     const blogs = await this.blogModel
-      .find()
+      .find(filter)
       .skip((page - 1) * limit)
       .limit(limit!)
       .exec();
