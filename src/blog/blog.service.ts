@@ -15,7 +15,7 @@ export class BlogService {
     const { limit = 5, page = 1, title } = queryParams;
     const blogs = await this.blogModel
       .find()
-      .skip(page! - 1)
+      .skip((page - 1) * limit)
       .limit(limit!)
       .exec();
 
