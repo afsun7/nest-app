@@ -3,7 +3,7 @@ import { CreateBlogDto } from './dtos/blog.dto.js';
 import { InjectModel } from '@nestjs/mongoose';
 import { Blog } from './schemas/blog.schema.js';
 import { Model } from 'mongoose';
-import { BlogQueryDto } from './dtos/bloq-query.dto.js';
+import { BlogQueryDto, Sort } from './dtos/bloq-query.dto.js';
 
 @Injectable()
 export class BlogService {
@@ -11,14 +11,23 @@ export class BlogService {
     @InjectModel(Blog.name) private readonly blogModel: Model<Blog>,
   ) {}
 
-  async findAll(queryParams: BlogQueryDto) {
-    const { limit = 5, page = 1, title } = queryParams;
+  async findAll(queryParams: BlogQueryDto, selectedObject: any = { __v: 0 }) {
+    const { limit = 5, page = 1, title, sort } = queryParams;
     //$regex: جستجوی بخشی از متن را انجام می‌دهد.
     //$options: 'i': جستجو را به حروف بزرگ و کوچک حساس نمی‌کند (Case Insensitive).
     const filter = title ? { title: { $regex: title, $options: 'i' } } : {};
+
+    const sortOptions: Record<Sort, Record<string, 1 | -1>> = {
+      [Sort.Title]: { title: 1 },
+      [Sort.CreatedAt]: { createdAt: -1 },
+      [Sort.UpdatedAt]: { updatedAt: -1 },
+    };
+
     const blogs = await this.blogModel
       .find(filter)
       .skip((page - 1) * limit)
+      .select(selectedObject)
+      .sort(sort ? sortOptions[sort] : { createdAt: -1 })
       .limit(limit!)
       .exec();
 
@@ -26,7 +35,10 @@ export class BlogService {
     return { count, blogs };
   }
   async findOne(id: string) {
-    const blog = await this.blogModel.findOne({ _id: id }).exec();
+    const blog = await this.blogModel
+      .findOne({ _id: id })
+      .select({ __v: 0 })
+      .exec();
     if (blog) return blog;
     else throw new NotFoundException();
   }

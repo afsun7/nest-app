@@ -1,4 +1,10 @@
-import { IsOptional, IsPositive, IsString } from 'class-validator';
+import { IsEnum, IsOptional, IsPositive, IsString } from 'class-validator';
+
+export enum Sort {
+  Title = 'title',
+  CreatedAt = 'createdAt',
+  UpdatedAt = 'updatedAt',
+}
 
 export class BlogQueryDto {
   @IsOptional()
@@ -12,4 +18,8 @@ export class BlogQueryDto {
   @IsOptional()
   @IsString()
   title?: string;
+
+  @IsOptional()
+  @IsEnum(Sort)
+  sort?: Sort;
 }
