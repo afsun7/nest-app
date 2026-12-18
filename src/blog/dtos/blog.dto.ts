@@ -15,4 +15,8 @@ export class CreateBlogDto {
   @IsNotEmpty()
   @Matches(/\S/, { message: 'Title cannot contain only spaces' })
   author: string;
+
+  @IsString()
+  @IsNotEmpty()
+  category: string;
 }

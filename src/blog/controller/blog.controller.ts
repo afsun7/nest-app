@@ -9,9 +9,9 @@ import {
   Query,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { CreateBlogDto } from './dtos/blog.dto.js';
-import { BlogService } from './blog.service.js';
-import { BlogQueryDto } from './dtos/bloq-query.dto.js';
+import { CreateBlogDto } from '../dtos/blog.dto.js';
+import { BlogService } from '../services/blog.service.js';
+import { BlogQueryDto } from '../dtos/bloq-query.dto.js';
 
 @ApiTags('Blog')
 @Controller('blog')

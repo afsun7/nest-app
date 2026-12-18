@@ -1,8 +1,11 @@
 import { Module } from '@nestjs/common';
-import { BlogController } from './blog.controller.js';
-import { BlogService } from './blog.service.js';
+import { BlogController } from './controller/blog.controller.js';
+import { BlogService } from './services/blog.service.js';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Blog, BlogSchema } from './schemas/blog.schema.js';
+import { BlogCategory, BlogCategorySchema } from './schemas/blog.category.js';
+import { BlogCategoryController } from './controller/blog-category.controller.js';
+import { BlogCategoryService } from './services/blog-category.service.js';
 
 @Module({
   imports: [
@@ -11,9 +14,13 @@ import { Blog, BlogSchema } from './schemas/blog.schema.js';
         name: Blog.name,
         schema: BlogSchema,
       },
+      {
+        name: BlogCategory.name,
+        schema: BlogCategorySchema,
+      },
     ]),
   ],
-  controllers: [BlogController],
-  providers: [BlogService],
+  controllers: [BlogController, BlogCategoryController],
+  providers: [BlogService, BlogCategoryService],
 })
 export class BlogModule {}

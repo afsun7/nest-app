@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
+import { HydratedDocument, Types } from 'mongoose';
+import { BlogCategory } from './blog.category.js';
 
 export type BlogDocument = HydratedDocument<Blog>;
 
@@ -14,6 +15,13 @@ export class Blog {
 
   @Prop()
   author: string;
+
+  @Prop({
+    type: Types.ObjectId,
+    ref: BlogCategory.name,
+    required: true,
+  })
+  category: Types.ObjectId;
 }
 
 export const BlogSchema = SchemaFactory.createForClass(Blog);

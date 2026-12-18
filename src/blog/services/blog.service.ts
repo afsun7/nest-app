@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateBlogDto } from './dtos/blog.dto.js';
+import { CreateBlogDto } from '../dtos/blog.dto.js';
 import { InjectModel } from '@nestjs/mongoose';
-import { Blog } from './schemas/blog.schema.js';
+import { Blog } from '../schemas/blog.schema.js';
 import { Model } from 'mongoose';
-import { BlogQueryDto, Sort } from './dtos/bloq-query.dto.js';
+import { BlogQueryDto, Sort } from '../dtos/bloq-query.dto.js';
 
 @Injectable()
 export class BlogService {
@@ -37,6 +37,7 @@ export class BlogService {
   async findOne(id: string) {
     const blog = await this.blogModel
       .findOne({ _id: id })
+      .populate('category')
       .select({ __v: 0 })
       .exec();
     if (blog) return blog;
