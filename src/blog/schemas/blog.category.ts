@@ -10,6 +10,9 @@ export class BlogCategory {
 
   @Prop()
   content: string;
+
+  @Prop()
+  image: string;
 }
 
 export const BlogCategorySchema = SchemaFactory.createForClass(BlogCategory);

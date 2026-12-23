@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString, Matches } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, Matches } from 'class-validator';
 
 export class CreateBlogDto {
   @IsString()
@@ -15,6 +15,10 @@ export class CreateBlogDto {
   @IsNotEmpty()
   @Matches(/\S/, { message: 'Title cannot contain only spaces' })
   author: string;
+
+  @IsString()
+  @IsOptional()
+  image: string;
 
   @IsString()
   @IsNotEmpty()

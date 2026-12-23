@@ -16,6 +16,9 @@ export class Blog {
   @Prop()
   author: string;
 
+  @Prop()
+  image: string;
+
   @Prop({
     type: Types.ObjectId,
     ref: BlogCategory.name,

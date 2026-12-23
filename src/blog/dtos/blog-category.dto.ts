@@ -1,4 +1,4 @@
-import { IsNotEmpty, IsString, Matches } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, Matches } from 'class-validator';
 
 export class CreateCategoryDto {
   @IsString()
@@ -10,4 +10,8 @@ export class CreateCategoryDto {
   @IsNotEmpty()
   @Matches(/\S/, { message: 'Title cannot contain only spaces' })
   content: string;
+
+  @IsString()
+  @IsOptional()
+  image: string;
 }
