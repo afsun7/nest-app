@@ -37,7 +37,7 @@ export class BlogService {
   async findOne(id: string) {
     const blog = await this.blogModel
       .findOne({ _id: id })
-      .populate('category')
+      .populate('category', { title: 1, content: 1 })
       .select({ __v: 0 })
       .exec();
     if (blog) return blog;
