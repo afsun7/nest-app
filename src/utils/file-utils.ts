@@ -3,6 +3,9 @@ import sharp from 'sharp';
 // برای ساخت پوشه (Directory)
 import { mkdirp } from 'mkdirp';
 import { UploadFileDto } from '../blog/dtos/upload-file.dto.js';
+import { join } from 'path';
+import { unlink } from 'fs/promises';
+import { NotFoundException } from '@nestjs/common';
 
 export const saveImage = async (
   file: Express.Multer.File,
@@ -23,4 +26,22 @@ export const saveImage = async (
     .toFile(destination + '/' + filename);
 
   return filename;
+};
+
+export const deleteImage = async (filename: string, folder = 'uploads') => {
+  const filePath = join(process.cwd(), 'files', folder, filename);
+  //این تابع فایل موردنظر را از روی دیسک حذف می‌کند.
+  try {
+    await unlink(filePath);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+      throw new NotFoundException('Image not found');
+    }
+
+    throw error;
+  }
+
+  return {
+    message: 'Image deleted successfully',
+  };
 };
