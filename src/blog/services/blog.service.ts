@@ -4,6 +4,7 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Blog } from '../schemas/blog.schema.js';
 import { Model } from 'mongoose';
 import { BlogQueryDto, Sort } from '../dtos/bloq-query.dto.js';
+import { deleteImage } from '../../utils/file-utils.js';
 
 @Injectable()
 export class BlogService {
@@ -61,6 +62,7 @@ export class BlogService {
 
   async delete(id: string) {
     const blog = await this.findOne(id);
+    await deleteImage(blog.image, 'image');
     await blog.deleteOne();
     return { message: 'Blog deleted successfully' };
   }
