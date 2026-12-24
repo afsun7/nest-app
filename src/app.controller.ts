@@ -11,12 +11,13 @@ import {
 } from '@nestjs/common';
 import { AppService } from './app.service.js';
 import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';
-import { ApiBody, ApiConsumes } from '@nestjs/swagger';
+import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import { UploadFileDto } from './blog/dtos/upload-file.dto.js';
 import { saveImage } from './utils/file-utils.js';
 import { UploadFilesDto } from './blog/dtos/upload-files.dto.js';
 import { saveImages } from './utils/files-utils.js';
 
+@ApiTags('shared')
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) {}
