@@ -5,6 +5,9 @@ import { BlogModule } from './blog/blog.module.js';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'node:path';
+import { APP_FILTER } from '@nestjs/core';
+import { LogFilter } from './shared/filter/log.filter.js';
+import { Log, LogSchema } from './shared/schema/log.schema.js';
 
 @Module({
   imports: [
@@ -15,8 +18,20 @@ import { join } from 'node:path';
       rootPath: join(process.cwd(), 'files'),
       serveRoot: '/files',
     }),
+    MongooseModule.forFeature([
+      {
+        name: Log.name,
+        schema: LogSchema,
+      },
+    ]),
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_FILTER,
+      useClass: LogFilter,
+    },
+  ],
 })
 export class AppModule {}
